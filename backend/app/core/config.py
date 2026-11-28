@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int
     API_KEY: str
     GEMINI_API_KEY: str
+    # When True, gift ideas come from a local mock instead of the paid Gemini API.
+    # Set USE_MOCK_AI=false in .env to call the real API.
+    USE_MOCK_AI: bool = True
     REDIS_URL: str
 
     @property

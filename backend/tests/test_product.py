@@ -143,3 +143,16 @@ async def test_delete_product_success(client, add_user_poll_and_product):
     # product_delete = db.query(Product).filter(Product.id == product.id).first()
     # assert product_delete is None
     # db.close()
+
+
+def test_mock_search_order_depends_on_query():
+    """Mock search shuffles products per query, keeping the same order for a repeated query"""
+    from app.services.products import get_items_test_json
+
+    first = get_items_test_json("Music Starter Kit")
+    again = get_items_test_json("Music Starter Kit")
+    other = get_items_test_json("Personalized Music Journal")
+
+    assert [p["link"] for p in first] == [p["link"] for p in again]
+    assert [p["link"] for p in first] != [p["link"] for p in other]
+    assert sorted(p["link"] for p in first) == sorted(p["link"] for p in other)

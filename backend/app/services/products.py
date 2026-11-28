@@ -5,6 +5,7 @@ from pathlib import Path
 # import requests
 # from app.core.config import settings
 import json
+import random
 
 # -------------------------- JSON ---------------------
 
@@ -14,6 +15,11 @@ def get_items_test_json(text):
 
     with open(file_path, "r") as file:
         data = json.load(file)
+
+    # Shuffle so each search shows the sample products in a different order.
+    # Seeded by the search text: the same query always gets the same order,
+    # which keeps pagination consistent (no repeated or skipped items).
+    random.Random(text).shuffle(data)
 
     return data
 

@@ -8,6 +8,7 @@ import { API_URL } from "../../../config";
 import { useParams } from "react-router-dom";
 import { ArrowDownIcon, XIcon } from "@phosphor-icons/react";
 import AgeSlider from "../../ui/AgeSlider";
+import MockNotice from "../../ui/MockNotice";
 
 export default function Ideas({ getProducts, title, budget }: IdeasProps) {
   const [recipientRelation, setRecipientRelation] = useState("");
@@ -95,6 +96,8 @@ export default function Ideas({ getProducts, title, budget }: IdeasProps) {
                 >
                   Find the perfect gifts for {title}
                 </p>
+
+                <MockNotice service="gemini" className="mb-2" />
 
                 <p
                   className="text-[#737791] font-semibold text-center mt-4"
@@ -230,6 +233,7 @@ export default function Ideas({ getProducts, title, budget }: IdeasProps) {
                   backgroundColor: "var(--card-bg)",
                 }}
               >
+                <MockNotice service="amazon_search" className="mt-5" />
                 <div className="flex mr-6 pt-5 justify-end">
                   <XIcon
                     size={30}

@@ -38,7 +38,6 @@ from contextlib import asynccontextmanager
 from scheduler import start_scheduler, shutdown_scheduler
 from app.core.logging import setup_logger
 
-
 logger = setup_logger()
 
 
@@ -86,7 +85,6 @@ app.add_exception_handler(IntegrityError, integrity_error_handler)
 app.add_exception_handler(PollAlreadyExist, poll_already_exist_handler)
 app.add_exception_handler(RateLimitExceeded, rate_limit_handler)
 from app.core.limiter import limiter
-
 
 app.state.limiter = limiter
 

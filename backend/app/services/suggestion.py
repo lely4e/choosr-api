@@ -18,6 +18,16 @@ def ai_prompt(
 ):
     """Generate gift suggestions using Gemini AI."""
 
+    if settings.USE_MOCK_AI:
+        return mock_ai_prompt(
+            event_type,
+            recipient_relation,
+            recipient_age,
+            recipient_hobbies,
+            gift_type,
+            budget_range,
+        )
+
     prompt_text = f"""
 I need help finding the perfect gift.
 Generate a gift suggestion and return ONLY valid JSON.
@@ -80,6 +90,35 @@ Make the recommendations creative, practical, and aligned with the recipient’s
 
     return extract_json_from_gemini(response)
     # return [{"name": "Test Gift"}]
+
+
+def mock_ai_prompt(
+    event_type,
+    recipient_relation,
+    recipient_age,
+    recipient_hobbies,
+    gift_type,
+    budget_range,
+):
+    """Return fake gift suggestions in the same shape as the Gemini response.
+
+    Used when settings.USE_MOCK_AI is True, so development doesn't spend API credits.
+    """
+    print("Using mock Gemini response (USE_MOCK_AI=true)")
+
+    hobby = recipient_hobbies.strip()[:60].title()
+    mood = gift_type.strip()[:40].title()
+    category = [recipient_relation, recipient_hobbies, gift_type]
+
+    names = [
+        f"{hobby} Starter Kit",
+        f"Personalized {hobby} Journal",
+        f"{mood} {hobby} Experience Day",
+        f"Premium {hobby} Accessory Set",
+        f"{hobby} Masterclass Subscription",
+    ]
+
+    return [{"name": name, "category": category} for name in names]
 
 
 def extract_json_from_gemini(response):

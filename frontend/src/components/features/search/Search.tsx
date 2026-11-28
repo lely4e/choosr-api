@@ -9,6 +9,7 @@ import { useCarousel } from "../../../hooks/useCarousel";
 import { ArrowLeftIcon, ArrowRightIcon, CaretUpIcon, CheckIcon, MagnifyingGlassIcon, PlusIcon } from "@phosphor-icons/react";
 import { Tooltip } from "../../ui/Tooltip";
 import StarRating from "../../ui/Stars";
+import MockNotice from "../../ui/MockNotice";
 
 export type Layout = "poll" | "gift";
 
@@ -237,6 +238,8 @@ export default function Search({
         {errors.title && (
           <span className="text-red-500 text-xs">{errors.title}</span>
         )}
+
+        <MockNotice service="amazon_search" className="mt-2" />
       </div>
 
       {/* No results */}

@@ -112,3 +112,49 @@ async def test_add_history_missing_required_fields(client, create_poll_and_user)
     )
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+
+
+def test_ai_prompt_uses_mock_when_enabled():
+    """With USE_MOCK_AI on, ai_prompt returns mock ideas and never calls Gemini"""
+    from app.services import suggestion
+
+    with patch.object(suggestion.settings, "USE_MOCK_AI", True), patch.object(
+        suggestion.client.models, "generate_content"
+    ) as mock_gemini:
+        result = suggestion.ai_prompt("Birthday", "Family", 25, "music", "fun", 100)
+
+    mock_gemini.assert_not_called()
+    assert len(result) == 5
+    assert result[0] == {"name": "Music Starter Kit", "category": ["Family", "music", "fun"]}
+
+
+def test_ai_prompt_calls_gemini_when_mock_disabled():
+    """With USE_MOCK_AI off, ai_prompt goes to the real Gemini client"""
+    from app.services import suggestion
+
+    with patch.object(suggestion.settings, "USE_MOCK_AI", False), patch.object(
+        suggestion.client.models, "generate_content"
+    ) as mock_gemini, patch.object(
+        suggestion, "extract_json_from_gemini", return_value=[{"name": "Real Gift"}]
+    ):
+        result = suggestion.ai_prompt("Birthday", "Family", 25, "music", "fun", 100)
+
+    mock_gemini.assert_called_once()
+    assert result == [{"name": "Real Gift"}]
+
+
+@pytest.mark.asyncio
+async def test_mock_status_reports_mocked_services(client, create_poll_and_user):
+    """/mock-status tells the frontend which paid APIs are mocked"""
+    from app.core.config import settings
+
+    user, headers, poll = create_poll_and_user
+
+    with patch.object(settings, "USE_MOCK_AI", True):
+        response = await client.get("/mock-status", headers=headers)
+    assert response.status_code == status.HTTP_200_OK
+    assert response.json() == {"gemini": True, "amazon_search": True}
+
+    with patch.object(settings, "USE_MOCK_AI", False):
+        response = await client.get("/mock-status", headers=headers)
+    assert response.json() == {"gemini": False, "amazon_search": True}

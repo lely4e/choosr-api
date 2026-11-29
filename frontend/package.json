@@ -37,7 +37,7 @@
     "@types/react-slick": "^0.23.13",
     "@vitejs/plugin-react": "^5.1.1",
     "autoprefixer": "^10.4.23",
-    "cypress": "^15.14.1",
+    "cypress": "^15.21.2",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",

@@ -15,3 +15,12 @@
 
 // Import commands.js using ES2015 syntax:
 import "./commands";
+
+// Every poll page requests /mock-status. Without this stub the request reaches
+// a locally running backend, gets a 401 for the fake token and logs the test out.
+beforeEach(() => {
+  cy.intercept("GET", "**/mock-status", {
+    statusCode: 200,
+    body: { gemini: true, amazon_search: true },
+  });
+});

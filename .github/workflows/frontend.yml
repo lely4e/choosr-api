@@ -31,11 +31,11 @@ jobs:
         run: npm ci
 
       - name: Run Cypress tests
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           working-directory: frontend
-          start: npm run dev -- --host 127.0.0.1
-          wait-on: "http://127.0.0.1:5173"
+          start: npm run dev
+          wait-on: "http://localhost:5173"
           wait-on-timeout: 120 
           browser: chrome
 
